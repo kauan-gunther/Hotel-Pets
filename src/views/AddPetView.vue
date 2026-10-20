@@ -2,15 +2,10 @@
 import { onMounted, ref } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
 
-const router = useRouter(); // chamando meu router
-// chamando a minha API
+const router = useRouter();
 const API_URL = 'http://localhost:3000';
 
-// lista vazia dos meus tutores
 const tutores = ref([]);
-
-// criar objeto para salvar um novo pet
-// propriedades: nome, especie e tutorId
 
 const novoPet = ref({
   nome: '',
@@ -18,16 +13,13 @@ const novoPet = ref({
   tutorId: '',
 });
 
-// buscar todos os tutores que estão salvo na aplicação
 async function carregarTutores() {
   const resposta = await fetch(`${API_URL}/tutores`);
 
-  // converter os dados da minha API que estão em JSON para JS
   tutores.value = await resposta.json();
   console.table(tutores.value);
 }
 
-// salvar o novo pet no sistema
 async function salvarPet() {
   await fetch(`${API_URL}/pets`, {
     method: 'POST',
@@ -37,7 +29,6 @@ async function salvarPet() {
     body: JSON.stringify(novoPet.value),
   });
 
-  // redirecionar para a tela de listagem de Pets
   router.push('/pets');
 }
 
@@ -62,7 +53,6 @@ onMounted(carregarTutores);
       class="row"
       @submit.prevent="salvarPet"
     >
-      <!-- nome do pet -->
       <div class="col-md-6">
         <label
           for="nome"
@@ -78,7 +68,7 @@ onMounted(carregarTutores);
           required
         />
       </div>
-      <!-- especie do pet -->
+
       <div class="col-md-6">
         <label
           class="form-label"
@@ -106,7 +96,6 @@ onMounted(carregarTutores);
           <option value="Cavalo">Cavalo</option>
         </select>
       </div>
-      <!-- nome do tutor responsavel pelo pet -->
       <div class="col-md-6">
         <label
           for="tutor"

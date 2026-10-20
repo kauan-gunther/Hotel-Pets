@@ -2,32 +2,22 @@
 import { onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 
-const pets = ref([]); // lista de pets vazia
-const tutores = ref([]); // lista de tutores vazia;
-
-// chamando a minha API geral:
+const pets = ref([]);
+const tutores = ref([]);
 const API_URL = 'http://localhost:3000';
 
-// chamar a minha API para listar todos os pets e tutores;
 async function carregarDados() {
   const respostaPets = await fetch(`${API_URL}/pets`);
   pets.value = await respostaPets.json();
 
   const respostaTutores = await fetch(`${API_URL}/tutores`);
   tutores.value = await respostaTutores.json();
-
-  console.table(pets.value);
-  console.table(tutores.value);
 }
 
-// exibir o nome do tutor
 function nomeDoTutor(tutorId) {
-  for (const tutor of tutores.value) {
-    if (tutor.id === tutorId) {
-      return tutor.nome;
-    }
-  }
-  return 'Oopps, Tutor não encontrado!';
+  if (!tutorId) return 'Nenhum tutor vinculado';
+  const tutor = tutores.value.find(t => String(t.id) === String(tutorId));
+  return tutor ? tutor.nome : 'Nenhum tutor vinculado';
 }
 
 async function excluirPet(id) {
@@ -37,7 +27,7 @@ async function excluirPet(id) {
     await fetch(`${API_URL}/pets/${id}`, {
       method: 'DELETE',
     });
-    await carregarDados(); // recarregar a lista de pets após a exclusão
+    await carregarDados();
   }
 }
 
@@ -45,29 +35,31 @@ onMounted(carregarDados);
 </script>
 
 <template>
-  <div>
-    <header class="mb-4">
-      <h1 class="text-2xl font-bold">Listagem de Pets</h1>
-      <p class="text-body-secondary mb-0">
-        Listagem dos Pets cadastrados no sistema.
-      </p>
+  <div class="p-4 bg-white">
+    <header class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="text-2xl font-bold">Listagem de Pets</h1>
+        <p class="text-body-secondary mb-0">
+          Listagem dos Pets cadastrados no sistema.
+        </p>
+      </div>
+
+      <RouterLink
+        class="btn btn-outline-primary"
+        to="/pets/novo"
+      >
+        Novo pet
+      </RouterLink>
     </header>
 
-    <RouterLink
-      class="btn btn-outline-primary"
-      to="pets/novo"
-    >
-      Novo pet
-    </RouterLink>
-
-    <table class="table table-striped table-hover">
+    <table class="table table-striped table-hover align-middle">
       <thead>
         <tr>
-          <th>id</th>
+          <th>ID</th>
           <th>Nome</th>
           <th>Espécie</th>
           <th>Tutor</th>
-           <th>Ações</th>
+          <th>Ações</th>
         </tr>
       </thead>
       <tbody>
@@ -79,10 +71,16 @@ onMounted(carregarDados);
           <td>{{ pet.nome }}</td>
           <td>{{ pet.especie }}</td>
           <td>{{ nomeDoTutor(pet.tutorId) }}</td>
-          <td> <RouterLink :to="`pets/${pet.id}`">Visualizar</RouterLink></td>
-          <button class="btn btn-danger btn-sm" @click="excluirPet(pet.id)" >Excluir</button>
+          <td>
+            <RouterLink class="btn btn-sm btn-outline-primary me-2" :to="`/pets/${pet.id}`">
+              Visualizar
+            </RouterLink>
+            <button class="btn btn-danger btn-sm" @click="excluirPet(pet.id)">
+              Excluir
+            </button>
+          </td>
         </tr>
       </tbody>
     </table>
   </div>
-</template>
+</template> 

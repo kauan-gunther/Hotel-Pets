@@ -25,28 +25,16 @@
       "tutorId": "1"
     },
     {
-      "nome": "nevinha",
-      "especie": "Coelho",
-      "tutorId": "1",
-      "id": "iJ43pkEaU_o"
-    },
-    {
-      "nome": "melancia",
-      "especie": "Tartaruga",
-      "tutorId": "",
-      "id": "0fbB60-_0cs"
-    },
-    {
-      "nome": "furacão",
+      "nome": "asjhas",
       "especie": "Cachorro",
-      "tutorId": "",
-      "id": "ANNVhcqms0Q"
+      "tutorId": "2",
+      "id": "_HoasmdYPXw"
     },
     {
-      "nome": "chuvisco",
-      "especie": "Gato",
-      "tutorId": "2",
-      "id": "ByOkBipfuFk"
+      "nome": "asda",
+      "especie": "Cachorro",
+      "tutorId": "1",
+      "id": "gB3heHua0nM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
