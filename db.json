@@ -1,0 +1,53 @@
+{
+  "tutores": [
+    {
+      "id": "1",
+      "nome": "Ana",
+      "telefone": "47999990000"
+    },
+    {
+      "id": "2",
+      "nome": "Carlos",
+      "telefone": "47988880000"
+    }
+  ],
+  "pets": [
+    {
+      "id": "1",
+      "nome": "Safira",
+      "especie": "Cachorro",
+      "tutorId": "1"
+    },
+    {
+      "id": "2",
+      "nome": "Nino",
+      "especie": "Gato",
+      "tutorId": "1"
+    },
+    {
+      "nome": "nevinha",
+      "especie": "Coelho",
+      "tutorId": "1",
+      "id": "iJ43pkEaU_o"
+    },
+    {
+      "nome": "melancia",
+      "especie": "Tartaruga",
+      "tutorId": "",
+      "id": "0fbB60-_0cs"
+    },
+    {
+      "nome": "furacão",
+      "especie": "Cachorro",
+      "tutorId": "",
+      "id": "ANNVhcqms0Q"
+    },
+    {
+      "nome": "chuvisco",
+      "especie": "Gato",
+      "tutorId": "2",
+      "id": "ByOkBipfuFk"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
