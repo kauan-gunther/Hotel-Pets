@@ -2,8 +2,7 @@
 
 > sistema que permite cadastrar tutores e gerenciar quais pets pertencem a cada tutor
 
-Descreva brevemente o objetivo da aplicação, o problema que ela resolve e o
-público ao qual se destina.
+o objetivo é permitir o acesso controlado e permitir o cadastros de pets pelo tutor 
 
 ## Tecnologias
 
