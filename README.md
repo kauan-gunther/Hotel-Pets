@@ -1,4 +1,4 @@
-# Nome do projeto
+# Pets
 
 > Substitua este título e esta descrição pelas informações do seu projeto.
 
